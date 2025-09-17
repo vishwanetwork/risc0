@@ -173,6 +173,7 @@ pub fn main() {
 
     tracing_subscriber::fmt()
         .with_env_filter(tracing_subscriber::filter::EnvFilter::from_default_env())
+        .with_writer(std::io::stderr)
         .init();
 
     if args.mode.rpc {
