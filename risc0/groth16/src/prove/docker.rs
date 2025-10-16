@@ -40,6 +40,7 @@ pub(crate) fn shrink_wrap(identity_p254_seal_bytes: &[u8]) -> Result<Seal> {
     let tmp_dir = tempdir()?;
     let work_dir = std::env::var("RISC0_WORK_DIR");
     let work_dir = work_dir.as_ref().map(Path::new).unwrap_or(tmp_dir.path());
+    println!("work dir: {:?}", work_dir);
 
     tracing::debug!("seal-to-json");
     std::fs::write(work_dir.join("seal.r0"), identity_p254_seal_bytes)?;
@@ -51,7 +52,6 @@ pub(crate) fn shrink_wrap(identity_p254_seal_bytes: &[u8]) -> Result<Seal> {
     tracing::debug!("risc0-groth16-prover");
     let output = Command::new("docker")
         .arg("run")
-        .arg("--rm")
         .arg("-v")
         .arg(format!("{}:/mnt", work_dir.to_string_lossy()))
         .arg("risczero/risc0-groth16-prover:v2025-04-03.1")
