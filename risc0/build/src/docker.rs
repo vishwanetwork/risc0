@@ -262,7 +262,7 @@ mod test {
         compare_image_id(
             &guest_list,
             "hello_commit",
-            "5214467c35381b271ebcd373af45d508b86af9e4036b1a9db677caedd1afb290",
+            "135d44e6735eec96c457bfa0f706f2b2b9dc81a8b43af5f37eecd1fe568e0159",
         );
     }
 }
